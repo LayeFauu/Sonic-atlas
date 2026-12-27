@@ -1,6 +1,7 @@
 
 name: Build Sonic Atlas APK
 
+
 on:
   workflow_dispatch:
   push:
@@ -14,6 +15,8 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: ChatGPT & Codex Plugin Autopilot
+        uses: imMamdouhaboammar/chatgpt-codex-plugin-autopilot@v2.2.0
       - name: Checkout
         uses: actions/checkout@v4
 
