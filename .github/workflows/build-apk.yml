@@ -1,3 +1,4 @@
+
 name: Build Sonic Atlas APK
 
 on:
@@ -11,38 +12,50 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
           cache-dependency-path: app/package-lock.json
+
+      - name: Install dependencies
+        working-directory: app
+        run: npm ci
+
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
         with:
-                               packages: |
-                                         platform-tools
-                                                   platforms;android-35
-                                                             build-tools;35.0.0 
+          packages: |
+            platform-tools
+            platforms;android-35
+            build-tools;35.0.0
+
       - name: Build web app
         working-directory: app
         run: npm run build
+
       - name: Sync Android
         working-directory: app
         run: npx cap sync android
+
       - name: Build APK
         working-directory: app/android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
