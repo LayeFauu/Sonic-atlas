@@ -1,0 +1,387 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'Space Grotesk', sans-serif;
+    color: #eeeaf5;
+      background: #0b0a10;
+        font-synthesis: none;
+          text-rendering: optimizeLegibility;
+            --purple: #a879ff;
+              --muted: #777181;
+                --panel: #14121b;
+                  --border: #282430;
+                  }
+
+                  * { box-sizing: border-box; }
+
+                  body {
+                    margin: 0;
+                      min-width: 320px;
+                        min-height: 100vh;
+                          background: #0b0a10;
+                          }
+
+                          button, input { font: inherit; }
+
+                          .app { min-height: 100vh; padding-bottom: 90px; }
+
+                          .sidebar {
+                            position: fixed;
+                              inset: 0 auto 0 0;
+                                width: 225px;
+                                  padding: 35px 22px;
+                                    background: #100e16;
+                                      border-right: 1px solid var(--border);
+                                        z-index: 2;
+                                        }
+
+                                        .brand {
+                                          font-size: 19px;
+                                            font-weight: 700;
+                                              letter-spacing: 2px;
+                                                white-space: nowrap;
+                                                  margin-bottom: 65px;
+                                                  }
+
+                                                  .brand span:last-child { color: var(--purple); }
+                                                  .brand-icon { color: var(--purple); margin-right: 8px; }
+
+                                                  .nav-label, .eyebrow, .stats span, .track-header,
+                                                  .sidebar-bottom, .track-count, footer {
+                                                    font-family: 'DM Mono', monospace;
+                                                      font-size: 10px;
+                                                        letter-spacing: 1.5px;
+                                                          color: var(--muted);
+                                                          }
+
+                                                          .nav-label { margin-bottom: 17px; }
+
+                                                          .nav-item {
+                                                            padding: 14px 12px;
+                                                              border-radius: 8px;
+                                                                color: #aaa4b5;
+                                                                  margin-bottom: 7px;
+                                                                    font-size: 14px;
+                                                                    }
+
+                                                                    .nav-item.selected {
+                                                                      color: #d7baff;
+                                                                        background: #241a32;
+                                                                          border: 1px solid #3c2b50;
+                                                                          }
+
+                                                                          .sidebar-bottom {
+                                                                            position: absolute;
+                                                                              bottom: 35px;
+                                                                                line-height: 2;
+                                                                                }
+
+                                                                                .sidebar-bottom span { color: #81798d; }
+
+                                                                                .main-content {
+                                                                                  margin-left: 225px;
+                                                                                    padding: 35px 48px;
+                                                                                      max-width: 1500px;
+                                                                                      }
+
+                                                                                      .topbar {
+                                                                                        display: flex;
+                                                                                          align-items: center;
+                                                                                            justify-content: space-between;
+                                                                                              margin-bottom: 32px;
+                                                                                              }
+
+                                                                                              h1 { font-size: 27px; margin: 8px 0 0; }
+
+                                                                                              .status {
+                                                                                                font: 10px 'DM Mono', monospace;
+                                                                                                  color: #9c92a9;
+                                                                                                    letter-spacing: 1px;
+                                                                                                    }
+
+                                                                                                    .status i {
+                                                                                                      display: inline-block;
+                                                                                                        width: 7px;
+                                                                                                          height: 7px;
+                                                                                                            background: #7de6a8;
+                                                                                                              border-radius: 50%;
+                                                                                                                margin-right: 8px;
+                                                                                                                }
+
+                                                                                                                .hero {
+                                                                                                                  min-height: 300px;
+                                                                                                                    background:
+                                                                                                                        radial-gradient(ellipse at 85% 50%, #43265c66, transparent 42%),
+                                                                                                                            linear-gradient(120deg, #1a1523, #17121e 65%, #21152b);
+                                                                                                                              border: 1px solid #393044;
+                                                                                                                                border-radius: 15px;
+                                                                                                                                  padding: 35px 42px;
+                                                                                                                                    display: flex;
+                                                                                                                                      align-items: center;
+                                                                                                                                        justify-content: space-between;
+                                                                                                                                          overflow: hidden;
+                                                                                                                                            position: relative;
+                                                                                                                                            }
+
+                                                                                                                                            .purple { color: var(--purple); }
+
+                                                                                                                                            .hero h2 {
+                                                                                                                                              font-size: clamp(32px, 5vw, 55px);
+                                                                                                                                                line-height: 1.05;
+                                                                                                                                                  letter-spacing: -2px;
+                                                                                                                                                    margin: 17px 0;
+                                                                                                                                                    }
+
+                                                                                                                                                    .hero h2 em {
+                                                                                                                                                      color: #bd91ff;
+                                                                                                                                                        font-style: normal;
+                                                                                                                                                        }
+
+                                                                                                                                                        .hero p {
+                                                                                                                                                          color: #a49bad;
+                                                                                                                                                            font-size: 13px;
+                                                                                                                                                              line-height: 1.7;
+                                                                                                                                                                max-width: 390px;
+                                                                                                                                                                }
+
+                                                                                                                                                                .upload-button {
+                                                                                                                                                                  display: inline-block;
+                                                                                                                                                                    background: #a879ff;
+                                                                                                                                                                      color: #160e20;
+                                                                                                                                                                        padding: 13px 20px;
+                                                                                                                                                                          border-radius: 7px;
+                                                                                                                                                                            font-size: 11px;
+                                                                                                                                                                              font-weight: 700;
+                                                                                                                                                                                letter-spacing: 1px;
+                                                                                                                                                                                  margin-top: 15px;
+                                                                                                                                                                                    cursor: pointer;
+                                                                                                                                                                                    }
+
+                                                                                                                                                                                    .upload-button input { display: none; }
+
+                                                                                                                                                                                    .visualizer {
+                                                                                                                                                                                      height: 160px;
+                                                                                                                                                                                        width: 270px;
+                                                                                                                                                                                          display: flex;
+                                                                                                                                                                                            align-items: center;
+                                                                                                                                                                                              justify-content: center;
+                                                                                                                                                                                                gap: 4px;
+                                                                                                                                                                                                  position: relative;
+                                                                                                                                                                                                  }
+
+                                                                                                                                                                                                  .visualizer span {
+                                                                                                                                                                                                    width: 4px;
+                                                                                                                                                                                                      height: calc(15px + (sin(var(--i) * 0.6) + 1) * 48px);
+                                                                                                                                                                                                        background: linear-gradient(to top, #7445ae, #c59aff);
+                                                                                                                                                                                                          border-radius: 5px;
+                                                                                                                                                                                                            opacity: .8;
+                                                                                                                                                                                                            }
+
+                                                                                                                                                                                                            .visualizer-center {
+                                                                                                                                                                                                              position: absolute;
+                                                                                                                                                                                                                font-size: 36px;
+                                                                                                                                                                                                                  color: #e4caff;
+                                                                                                                                                                                                                    text-shadow: 0 0 25px #a879ff;
+                                                                                                                                                                                                                    }
+
+                                                                                                                                                                                                                    .stats {
+                                                                                                                                                                                                                      display: grid;
+                                                                                                                                                                                                                        grid-template-columns: repeat(3, 1fr);
+                                                                                                                                                                                                                          gap: 15px;
+                                                                                                                                                                                                                            margin: 22px 0 38px;
+                                                                                                                                                                                                                            }
+
+                                                                                                                                                                                                                            .stats > div {
+                                                                                                                                                                                                                              padding: 20px;
+                                                                                                                                                                                                                                background: var(--panel);
+                                                                                                                                                                                                                                  border: 1px solid var(--border);
+                                                                                                                                                                                                                                    border-radius: 10px;
+                                                                                                                                                                                                                                    }
+
+                                                                                                                                                                                                                                    .stats span { display: block; }
+
+                                                                                                                                                                                                                                    .stats strong {
+                                                                                                                                                                                                                                      display: block;
+                                                                                                                                                                                                                                        font-size: 30px;
+                                                                                                                                                                                                                                          margin-top: 10px;
+                                                                                                                                                                                                                                          }
+
+                                                                                                                                                                                                                                          .section-heading {
+                                                                                                                                                                                                                                            display: flex;
+                                                                                                                                                                                                                                              align-items: end;
+                                                                                                                                                                                                                                                justify-content: space-between;
+                                                                                                                                                                                                                                                  margin-bottom: 20px;
+                                                                                                                                                                                                                                                  }
+
+                                                                                                                                                                                                                                                  .section-heading h2 {
+                                                                                                                                                                                                                                                    font-size: 25px;
+                                                                                                                                                                                                                                                      margin: 7px 0 0;
+                                                                                                                                                                                                                                                      }
+
+                                                                                                                                                                                                                                                      .track-count { color: var(--purple); }
+
+                                                                                                                                                                                                                                                      .search {
+                                                                                                                                                                                                                                                        width: 100%;
+                                                                                                                                                                                                                                                          background: #15121c;
+                                                                                                                                                                                                                                                            border: 1px solid var(--border);
+                                                                                                                                                                                                                                                              border-radius: 8px;
+                                                                                                                                                                                                                                                                padding: 14px;
+                                                                                                                                                                                                                                                                  color: white;
+                                                                                                                                                                                                                                                                    outline: none;
+                                                                                                                                                                                                                                                                      margin-bottom: 20px;
+                                                                                                                                                                                                                                                                      }
+
+                                                                                                                                                                                                                                                                      .search:focus { border-color: var(--purple); }
+
+                                                                                                                                                                                                                                                                      .track-header, .track {
+                                                                                                                                                                                                                                                                        display: grid;
+                                                                                                                                                                                                                                                                          grid-template-columns: 2.5fr 1fr .6fr .7fr;
+                                                                                                                                                                                                                                                                            align-items: center;
+                                                                                                                                                                                                                                                                              gap: 12px;
+                                                                                                                                                                                                                                                                              }
+
+                                                                                                                                                                                                                                                                              .track-header { padding: 12px 10px; }
+
+                                                                                                                                                                                                                                                                              .track {
+                                                                                                                                                                                                                                                                                padding: 14px 10px;
+                                                                                                                                                                                                                                                                                  border-bottom: 1px solid var(--border);
+                                                                                                                                                                                                                                                                                    cursor: pointer;
+                                                                                                                                                                                                                                                                                      font-size: 12px;
+                                                                                                                                                                                                                                                                                        color: #b6afc0;
+                                                                                                                                                                                                                                                                                          transition: background .2s;
+                                                                                                                                                                                                                                                                                          }
+
+                                                                                                                                                                                                                                                                                          .track:hover, .track.playing { background: #1d1728; }
+
+                                                                                                                                                                                                                                                                                          .track-name {
+                                                                                                                                                                                                                                                                                            display: flex;
+                                                                                                                                                                                                                                                                                              align-items: center;
+                                                                                                                                                                                                                                                                                                gap: 12px;
+                                                                                                                                                                                                                                                                                                }
+
+                                                                                                                                                                                                                                                                                                .track-name strong {
+                                                                                                                                                                                                                                                                                                  display: block;
+                                                                                                                                                                                                                                                                                                    color: #eeeaf5;
+                                                                                                                                                                                                                                                                                                      font-size: 13px;
+                                                                                                                                                                                                                                                                                                      }
+
+                                                                                                                                                                                                                                                                                                      .track-name small {
+                                                                                                                                                                                                                                                                                                        display: block;
+                                                                                                                                                                                                                                                                                                          margin-top: 5px;
+                                                                                                                                                                                                                                                                                                            color: var(--muted);
+                                                                                                                                                                                                                                                                                                            }
+
+                                                                                                                                                                                                                                                                                                            .play {
+                                                                                                                                                                                                                                                                                                              width: 32px;
+                                                                                                                                                                                                                                                                                                                height: 32px;
+                                                                                                                                                                                                                                                                                                                  background: #282033;
+                                                                                                                                                                                                                                                                                                                    color: #c59aff;
+                                                                                                                                                                                                                                                                                                                      border: 1px solid #40304f;
+                                                                                                                                                                                                                                                                                                                        border-radius: 7px;
+                                                                                                                                                                                                                                                                                                                        }
+
+                                                                                                                                                                                                                                                                                                                        .genre {
+                                                                                                                                                                                                                                                                                                                          color: #c29aff;
+                                                                                                                                                                                                                                                                                                                            background: #281c36;
+                                                                                                                                                                                                                                                                                                                              padding: 5px 8px;
+                                                                                                                                                                                                                                                                                                                                border-radius: 5px;
+                                                                                                                                                                                                                                                                                                                                  width: fit-content;
+                                                                                                                                                                                                                                                                                                                                    font-size: 10px;
+                                                                                                                                                                                                                                                                                                                                    }
+
+                                                                                                                                                                                                                                                                                                                                    .empty { color: var(--muted); padding: 25px; }
+
+                                                                                                                                                                                                                                                                                                                                    footer {
+                                                                                                                                                                                                                                                                                                                                      display: flex;
+                                                                                                                                                                                                                                                                                                                                        justify-content: space-between;
+                                                                                                                                                                                                                                                                                                                                          margin-top: 40px;
+                                                                                                                                                                                                                                                                                                                                            padding: 20px 0;
+                                                                                                                                                                                                                                                                                                                                              border-top: 1px solid var(--border);
+                                                                                                                                                                                                                                                                                                                                              }
+
+                                                                                                                                                                                                                                                                                                                                              .player {
+                                                                                                                                                                                                                                                                                                                                                position: fixed;
+                                                                                                                                                                                                                                                                                                                                                  bottom: 0;
+                                                                                                                                                                                                                                                                                                                                                    left: 225px;
+                                                                                                                                                                                                                                                                                                                                                      right: 0;
+                                                                                                                                                                                                                                                                                                                                                        min-height: 75px;
+                                                                                                                                                                                                                                                                                                                                                          background: #17131f;
+                                                                                                                                                                                                                                                                                                                                                            border-top: 1px solid #393044;
+                                                                                                                                                                                                                                                                                                                                                              padding: 12px 30px;
+                                                                                                                                                                                                                                                                                                                                                                display: flex;
+                                                                                                                                                                                                                                                                                                                                                                  align-items: center;
+                                                                                                                                                                                                                                                                                                                                                                    justify-content: space-between;
+                                                                                                                                                                                                                                                                                                                                                                      z-index: 3;
+                                                                                                                                                                                                                                                                                                                                                                      }
+
+                                                                                                                                                                                                                                                                                                                                                                      .player > div {
+                                                                                                                                                                                                                                                                                                                                                                        display: flex;
+                                                                                                                                                                                                                                                                                                                                                                          align-items: center;
+                                                                                                                                                                                                                                                                                                                                                                            gap: 12px;
+                                                                                                                                                                                                                                                                                                                                                                            }
+
+                                                                                                                                                                                                                                                                                                                                                                            .player-symbol {
+                                                                                                                                                                                                                                                                                                                                                                              font-size: 27px;
+                                                                                                                                                                                                                                                                                                                                                                                color: var(--purple);
+                                                                                                                                                                                                                                                                                                                                                                                }
+
+                                                                                                                                                                                                                                                                                                                                                                                .player strong, .player small { display: block; }
+                                                                                                                                                                                                                                                                                                                                                                                .player strong { font-size: 12px; }
+                                                                                                                                                                                                                                                                                                                                                                                .player small { color: var(--muted); margin-top: 4px; font-size: 10px; }
+
+                                                                                                                                                                                                                                                                                                                                                                                .player-idle {
+                                                                                                                                                                                                                                                                                                                                                                                  color: var(--purple);
+                                                                                                                                                                                                                                                                                                                                                                                    letter-spacing: 5px;
+                                                                                                                                                                                                                                                                                                                                                                                    }
+
+                                                                                                                                                                                                                                                                                                                                                                                    .player audio { max-width: 220px; width: 45%; height: 35px; }
+
+                                                                                                                                                                                                                                                                                                                                                                                    @media(max-width: 750px) {
+                                                                                                                                                                                                                                                                                                                                                                                      .sidebar {
+                                                                                                                                                                                                                                                                                                                                                                                          position: relative;
+                                                                                                                                                                                                                                                                                                                                                                                              width: 100%;
+                                                                                                                                                                                                                                                                                                                                                                                                  height: 65px;
+                                                                                                                                                                                                                                                                                                                                                                                                      padding: 20px;
+                                                                                                                                                                                                                                                                                                                                                                                                          border-right: 0;
+                                                                                                                                                                                                                                                                                                                                                                                                              border-bottom: 1px solid var(--border);
+                                                                                                                                                                                                                                                                                                                                                                                                                }
+
+                                                                                                                                                                                                                                                                                                                                                                                                                  .brand { margin: 0; }
+                                                                                                                                                                                                                                                                                                                                                                                                                    .nav-label, .nav-item, .sidebar-bottom { display: none; }
+
+                                                                                                                                                                                                                                                                                                                                                                                                                      .main-content {
+                                                                                                                                                                                                                                                                                                                                                                                                                          margin: 0;
+                                                                                                                                                                                                                                                                                                                                                                                                                              padding: 22px 17px;
+                                                                                                                                                                                                                                                                                                                                                                                                                                }
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                  .topbar { margin-bottom: 22px; }
+                                                                                                                                                                                                                                                                                                                                                                                                                                    h1 { font-size: 21px; }
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                      .hero { padding: 25px 20px; min-height: 280px; }
+                                                                                                                                                                                                                                                                                                                                                                                                                                        .hero h2 { font-size: 37px; }
+                                                                                                                                                                                                                                                                                                                                                                                                                                          .hero p { font-size: 12px; }
+                                                                                                                                                                                                                                                                                                                                                                                                                                            .visualizer { display: none; }
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                              .stats { gap: 7px; }
+                                                                                                                                                                                                                                                                                                                                                                                                                                                .stats > div { padding: 12px 9px; }
+                                                                                                                                                                                                                                                                                                                                                                                                                                                  .stats span { font-size: 8px; }
+                                                                                                                                                                                                                                                                                                                                                                                                                                                    .stats strong { font-size: 24px; }
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                      .track-header, .track {
+                                                                                                                                                                                                                                                                                                                                                                                                                                                          grid-template-columns: minmax(0, 2fr) .8fr .5fr;
+                                                                                                                                                                                                                                                                                                                                                                                                                                                              gap: 7px;
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                }
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                  .track-header span:nth-child(4),
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                    .track > span:nth-child(4) { display: none; }
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                      .track-name strong { font-size: 11px; }
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                        .track-name small { font-size: 9px; }
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                          .genre { font-size: 9px; }
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                            .player { left: 0; padding: 12px 17px; }
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                              .player audio { max-width: 145px; }
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                footer { font-size: 8px; }
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                }
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
